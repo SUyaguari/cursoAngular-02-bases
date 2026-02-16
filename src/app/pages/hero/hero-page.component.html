@@ -1,0 +1,35 @@
+<h1>{{ name() }}</h1>
+
+<dl>
+  <td>Nombre:</td>
+  <dd>{{ name() }}</dd>
+
+  <td>Edad:</td>
+  <dd>{{ age() }}</dd>
+
+  <td>Método:</td>
+  <dd>{{ heroDescription() }}</dd>
+
+  <td>Capitalizado:</td>
+  <!-- ! Intentar  -->
+
+  <!-- Manera de hacerlo con un pipe -->
+  <dd> {{ name() | uppercase}} </dd>
+
+  <!-- Manera de hacerlo con una señal computed
+    <dd> {{ heroCapitalizedName() }} </dd>
+  -->
+
+  <!-- Manera de hacerlo con javascript
+    <dd> {{ name().toUpperCase() }} </dd>
+  -->
+
+</dl>
+
+<button (click)="changeHero()" class="btn btn-primary mx-2">
+  Cambiar nombre
+</button>
+
+<button class="btn btn-primary" (click)="changeAge()">Cambiar edad</button>
+
+<button (click)="resetForm()" class="btn btn-primary mx-2">Reset</button>

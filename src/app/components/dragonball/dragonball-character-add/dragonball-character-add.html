@@ -1,0 +1,23 @@
+ <h3>Agregar {{name()}} - {{power()}}:</h3>
+    <!--Llaves en el [value] cuadradas cuando viene de un atributo-->
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre del personaje"
+      [value]="name()"
+      (input)="name.set(txtName.value)"
+      #txtName
+    >
+    <!-- Con el simbolo + antes del valor del TXT me ayuda a transformar a valor numerico-->
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder del personaje"
+      [value]="power()"
+      (change)="power.set( +txtPower.value )"
+      #txtPower
+    >
+
+    <button class="mt-2 btn btn-primary" (click)="addCharacter()">
+      Agregar
+    </button>

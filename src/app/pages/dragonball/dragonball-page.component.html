@@ -1,0 +1,53 @@
+
+<h1>Dragon Ball Page</h1>
+<hr>
+
+<section class="row">
+
+  <div class="col-12 col-sm-6">
+    <h3>Agregar {{name()}} - {{power()}}:</h3>
+    <!--Llaves en el [value] cuadradas cuando viene de un atributo-->
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nombre del personaje"
+      [value]="name()"
+      (input)="name.set(txtName.value)"
+      #txtName
+    >
+    <!-- Con el simbolo + antes del valor del TXT me ayuda a transformar a valor numerico-->
+    <input
+      type="number"
+      class="form-control mt-2"
+      placeholder="Poder del personaje"
+      [value]="power()"
+      (change)="power.set( +txtPower.value )"
+      #txtPower
+    >
+
+    <button class="mt-2 btn btn-primary" (click)="addCharacter()">
+      Agregar
+    </button>
+  </div>
+
+
+  <div class="row col-sm-6">
+    <h3>Listado de personajes fuertes:</h3>
+    <ul>
+      @for (character of characters(); track $index; let idx = $index) {
+        @if (character.power >= 8000) {
+          <li>
+          <span>{{idx + 1 }} - {{character.name}}</span>
+          <strong
+            [class.text-danger]="character.power >= 13000"
+            [class.text-primary]="character.power < 13000"
+          > {{character.power}}</strong>
+        </li>
+        }@else {
+          <li><strong>No Hay personaje</strong></li>
+        }
+      }
+    </ul>
+  </div>
+
+</section>

@@ -1,0 +1,37 @@
+<!-- ESTILOS CARGADOS EN EL MISMO HTML-->
+<style>
+  nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: #333;
+    color: white;
+    padding: 10px;
+  }
+
+
+  nav a {
+    color: white;
+    margin-right: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  nav a.active {
+    color: rgb(255, 213, 0);
+  }
+
+</style>
+
+
+<nav>
+<a routerLink="/" routerLinkActive="active"
+  [routerLinkActiveOptions]="{exact: true}"
+>Contador</a>
+<a [routerLink]="['/hero']" [routerLinkActive]="'active'">Hero</a>
+<a [routerLink]="['/dragonball']" [routerLinkActive]="'active'">Dragon Ball</a>
+<a routerLink="/dragonballsuper" routerLinkActive="active">Dragon Ball Super</a>
+</nav>

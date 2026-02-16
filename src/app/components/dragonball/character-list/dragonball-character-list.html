@@ -1,0 +1,16 @@
+<h3>{{pageTitle()}}</h3>
+    <ul>
+      @for (character of characters(); track $index; let idx = $index) {
+        @if (character.power >= 8000) {
+          <li>
+          <span>{{idx + 1 }} - {{character.name}}</span>
+          <strong
+            [class.text-danger]="character.power >= 13000"
+            [class.text-primary]="character.power < 13000"
+          > {{character.power}}</strong>
+        </li>
+        }@else {
+          <li><strong>No Hay personaje</strong></li>
+        }
+      }
+    </ul>
